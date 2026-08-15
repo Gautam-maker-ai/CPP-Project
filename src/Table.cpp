@@ -402,3 +402,7 @@ double Table::avgValue(const string &columnName)
 
     return sum/rows.size();
 }
+std::vector<Row> Table::getRows() const
+{
+    return rows;
+}

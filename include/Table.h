@@ -17,6 +17,7 @@ class Table
            void loadFromFile(const std::string &tableName);
            void setColumns(const std::vector<std::string>& cols);
            std::vector<std::string> getColumns() const;
+           std::vector<Row> getRows() const;
            void displayWhere(const std::string &columnnName,const std::string &value);
            int getRowCount() const;
            void search(const std::string &keyword);

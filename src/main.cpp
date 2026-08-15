@@ -20,15 +20,9 @@ int main()
         stringstream ss(command);
         vector<string> tokens;
         string token;
-        cout << "Tokens:\n";
-        for(size_t i = 0; i < tokens.size(); i++)
-        {
-          cout << i << " = [" << tokens[i] << "]" << endl;
-        }
-        cout<<endl;
         for(char ch : command)
         {
-            if(ch==' ' || ch==',' || ch=='(' || ch==')')
+            if(ch==' ' || ch==',')
             {
                 if(!token.empty())
                 {
@@ -49,10 +43,12 @@ int main()
         {
             continue;
         }
-        if(tokens.empty())
+        cout << "Tokens:\n";
+        for(size_t i = 0; i < tokens.size(); i++)
         {
-           continue;
+          cout << i << " = [" << tokens[i] << "]" << endl;
         }
+        cout<<endl;
         //Create Parser
         if(tokens[0]=="CREATE")//iss line ko Command Dispatching Bolte hai
             {
@@ -128,11 +124,11 @@ int main()
         }
         else if(tokens[0]=="SELECT")
         {
-            if(tokens.size()==4 && tokens[1]=="COUNT(*)" && tokens[2]=="FROM")
+            if(tokens.size()==5 && tokens[1]=="COUNT" && tokens[2]=="*" && tokens[3]=="FROM")//SELECT COUNT * FROM TABLE_NAME
            {
-            db.countSQL(tokens[3]);
+            db.countSQL(tokens[4]);
            }
-           else if(tokens.size()==4 && tokens[2]=="FROM" && tokens[1].find("MAX(")==0)
+           else if(tokens.size()==4 && tokens[2]=="FROM" && tokens[1].find("MAX(")==0)//SELECT MAX(ARGUMENT) FROM TABLE_NAME
            {
             string col = tokens[1].substr(4);
             col.pop_back();

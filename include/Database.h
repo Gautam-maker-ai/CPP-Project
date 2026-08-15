@@ -3,10 +3,12 @@
 #include<string>
 #include<vector>
 #include <unordered_map>
+#include "Storage.h"
 #include "Table.h"
 class Database
 {
     private:
+            Storage storage;
             std::unordered_map<std::string, Table> tables;
     public:
            void createTable(const std::string& tableName, const std::vector<std::string>& columns);
@@ -31,5 +33,8 @@ class Database
            void maxSQL(const std::string &tableName,const std::string &column);
            void minSQL(const std::string &tableName,const std::string &column);
            void avgSQL(const std::string &tableName,const std::string &column);
+           void saveMetadata();
+           void loadMetadata();
+           Database();
 };
 #endif

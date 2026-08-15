@@ -1,11 +1,18 @@
 #include "..\include\Database.h"
 #include<iostream>
+#include<fstream>
 using namespace std;
 void Database::createTable(const string &tableName, const vector<string>& cols)
 {
+    if(tables.find(tableName)!=tables.end())
+    {
+        cout<<"Table Already exists!\n";
+        return;
+    }
     tables[tableName] = Table();
     tables[tableName].setColumns(cols);
-    tables[tableName].saveToFile(tableName);
+    storage.saveTable(tableName,tables[tableName].getColumns(),tables[tableName].getRows());
+    saveMetadata();
    cout<< "Table "<<tableName<<" created Successfully:\n";
 }
 
@@ -18,9 +25,8 @@ void Database::insert(const string &tableName,const vector<string> &values)
         return ;
     }
     it->second.insert(values);
-    it->second.saveToFile(tableName);
+    storage.saveTable(tableName,it->second.getColumns(),it->second.getRows());
 }
-
 void Database::select(const string &tableName)
 {
     auto it=tables.find(tableName);
@@ -55,7 +61,8 @@ void Database::deleteRecord(const string &tableName, const string &id)
         return ;
     }
     it->second.deleteRow(id);
-    it->second.saveToFile(tableName);
+    storage.saveTable(tableName,it->second.getColumns(),it->second.getRows());
+    
 }
 void Database::updateRecord(const string& tableName, const string& column, const string& newValue, const string& whereColumn, const string& whereValue)
 {
@@ -66,7 +73,7 @@ void Database::updateRecord(const string& tableName, const string& column, const
         return ;
     }
     it->second.updateRow(column, newValue, whereColumn, whereValue);
-    it->second.saveToFile(tableName);
+    storage.saveTable(tableName,it->second.getColumns(),it->second.getRows());
 }
 void Database::loadTable(const string &tableName)
 {
@@ -186,4 +193,41 @@ void Database::avgSQL(const string &tableName, const string &column)
         return ;
     }
     cout<<"Avg("<<column<<") = "<<it->second.avgValue(column)<<endl;
+}
+void Database::saveMetadata()
+{
+    ofstream file("data/tables.db");
+    if(!file)
+    {
+        cout<<"Unable to create metadata file\n";
+        return ;
+    }
+    for(const auto &table : tables)
+    {
+        file<<table.first<<endl;
+    }
+    file.close();
+}
+void Database::loadMetadata()
+{
+    vector<string> tableNames = storage.loadMetadata();
+    for(const auto &tableName : tableNames)
+    {
+        vector<string> columns;
+        vector<vector<string>> rows;
+        if(storage.loadTable(tableName, columns, rows))
+        {
+            Table table;
+            table.setColumns(columns);
+            for(const auto & rowValues : rows)
+            {
+                table.insert(rowValues);
+            }
+            tables[tableName]=table;
+        }
+    }
+}
+Database::Database()
+{
+    loadMetadata();
 }
