@@ -55,6 +55,10 @@ bool Storage::loadTable(const string &tableName, vector<string> &columns, vector
     }
     while(getline(file,line))
     {
+        if(line.empty())
+        {
+            continue;
+        }
         vector<string> row;
         stringstream ss(line);
         string value;
@@ -65,6 +69,10 @@ bool Storage::loadTable(const string &tableName, vector<string> &columns, vector
         rows.push_back(row);
     }
     file.close();
+    if(columns.empty())
+    {
+        return false;
+    }
     return true;
 }
 void Storage::saveMetadata(const vector<string> &tableNames)

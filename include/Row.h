@@ -7,7 +7,7 @@ class Row
     public:
            std::vector<std::string> values;
            Row(){};
-           Row(const std::vector<std::string> &data)//Parameterised Constructor
+           Row(const std::vector<std::string> &data)
            {
             values=data;
            }
