@@ -97,7 +97,7 @@ On Linux/macOS:
 ./MiniDB
 ```
 
-## 💻 Usage and Examples
+## Usage and Examples
 Start MiniDB and use the following commands in its interactive environment.
 
 ### Create a table
